@@ -1,0 +1,39 @@
+Requirements
+1. npm init -y
+2. npm i express mongoose dotenv jsonwebtoken cookie-parser
+
+
+------------------------------------------------------------------------------------------------------------------------
+
+Spotify clone having normal user(' listens music ') and artists(' create new musics ') by appling role based authorization that only artists can create music
+
+------------------------------------------------------------------------------------------------------------------------
+
+src folder ,app.js file in src , server.js file in root , src f0lder me ek 'db' folder  and  db,js file , .env file in root 
+
+if yovu want to avoid typing 'npx nodemon server.js' and write it in short then go to package.json and go to scripts and add a property (" "dev":"npx nodemon server.js" ") now whenever you will type 'npm run dev' "npx nodemon server.js" will be executed and one more "start":"node server.js" isme kya hota hai ki ek baar server start kardega aur phir wo changes ko nahi dekhta ye  production level pe kaam aata , to kuch bhi agar change ho raha hai to bhi wo server ko restart nahi karega
+
+ab hum yaha pe karange kya yaha pe users ke registers aur login yani ki authenticatiom based routes hai wo vreate karne hai aur user se related kuch bhi operation agar hame database me perfornm karna rehta hai to hum kya create karte hai sabse pehle unki schema , models , api , controller
+
+src me models folder , models me user.model.js file isme schema define karne ke baad routes create karange 'api' create karne ke liye i,e authentication based api , router created in auth.routes will be required and used in app.js and controller naam kee folder me logic hoga 
+# imp 6:13:22 #
+
+using Hash
+the same input always produces the exact same hash
+Hash cannot be converted in plain text , It is very important because if your code leaks data will remain in hash which cannot be converted into password 
+hashing perform karne ke liye 'npm i bcrypt.js' naam ka package install karna padta hai aur require bhi in authcontroller , It is used to convert plain text passwords into hash.
+
+------------------------------------------------------------------------------------------------------------------------
+
+ab hame ek aisi api create karni hai jisme khali artist hi music create kar sake aur ager normal user create karna cahe to uske pass 403 forbidden error aai
+iske liye hume routes me "music.routes.js" naam ki file create karni hai codes likhne ke baad
+Phir hame controller folder me "music.controller" naam ka file create karna hai logic likne ke liye aur music ka alag schema bhi create karna hoga models folder me "music.model.js" naam se
+now, khali artist hi music create kare iske liye iske liye hame security bhi add karni hogi to yaha ham token ka use karange , token me kya hota hai li usme 2 necessary requiremant hoti hai ki koi ek chij unique cahiyea aur user ka hi data hona cahiyea , to token verify krte samay kch unique to hoga hi aur agar role me artist hoga to hi aage proceed hoga warna 403 forbidden error aaiga
+
+music.controller me code likhne ke baad ab hame data colud me store ke liye "imagekit" ka use karange uske liye "imagekit docs" ka pehke documentation padhte hai kyuki codes kabhi kabhi change hote hai ,aur use karne ke liye src me "services" naam ka folder create karke "storage.service.js" naam ka file create karna hai
+usme imagekit ka code likhne ke baad ".env " me IMAGEKIT_PRIVATE_KEY ka key store karna hai
+
+ab hame artist ke liye album create krna hai taki wo multiple songs add karsake , uske liye sabse phle models folder me "album.models.js" naam ka file create karna hai album.models.js me schema define karne ke baad , album.models.js ka bohot bada role nahi hai ki hame alag se route aur conroller create karna pade isliye hum music,controller,routes me hi sare code likhenge
+
+ab hum code ko optimize karange
+createmusic aur createalbum me kuch codes repetitive hai iskeliye src me ek folder create krna hai named 'middlewares' usme ek file create karna 'auth.middleware.js' isme code likhen ke baad 'auth.routes.js' me require karne ke baad post api me bhi likha , middleware me jo "next()" parameter hota hai wo kya karta hai ki middleware me jitna code hai aur agar sare code execute hue bina kisi try catch error ke  to wo server ko aage badhne ka message deta hai jaise ki hamne iska use music.routes me kiya hai " router.post("/upload", authMiddleware.authArtist, upload.single("music"), musicController.createMusic) " to agar hum next ka use code me nahi karange to"authMiddleware.authArtist" iske aage server nahi jaiga aur error dega 

@@ -1,0 +1,41 @@
+(4)
+Authentication
+
+4 main pillers are 
+                   1. Validation = Checking the format
+                   2. Verification = confirming the format
+                   3. Authentication = A system can have single server but multiple
+                                       users identifying which particular user is 
+                                       requesting data from the server is called
+                                       Authentication
+                   4.Authorization = authorization is the process of deciding what
+                                     an authenticated user is allowed to do or see
+                          
+Authentication system are of 2 types
+    
+token based - a token is a secure, encrypted piece of data that acts as a digital key. It proves who a user is and what they are allowed to do, letting them make requests to a server without sending their password every single time
+session based
+
+Token based Authentication system will be followed here
+
+har ek request ke saath ek token jaiga , agar 1000000 request hai to 1000000 token , 
+ye ek imp rule hota hai authentication system aur isse follow karna padta hai , aur isse hi hum implement karne ja rahe , iske liye hume sabse pehle ek user ko register karna hai hamare application pe, ab register karne ke liye uska data save karna rahe ga , data save karne ke liye hamare database me ek "model" create karna rahta hai(src ke ek "models" naam ka folder aur models ke ander ek file "user.model.js" naam se) iske baad kuch api develop
+karni hai jisme user ko register kiya ja sakta hai phir user ka data save karenge database me aur database me save karne ke baad ek token create karange aur us token ko user ko dena padega , pehle hum 'api' ko app.js me cretate karte the , ab hum src me ek folder named ("routes") ke ander ek file named("auth.routes.js") ek register api kind of authentication api ke category me fall hoti hai isme create karange
+
+ pehle hum app.js hum likh paa rahe the ("app.post..........") par isme to hamare pass app.js nahi hai , hum app.js require karne ka bhi soch sakte hai par hum aisa nahi karte , yaha pe hum express ko require karne ke baad router create karange phir usse export kardenge , phir is router ke help se router create karange
+ yahi pe chije aur thodi complex honge , api kaun kaun se honge hum yaha batainge aur api ka logic kya ye kahi aur file me likhna hoga , (app.js me middleware use karna padega router me use karne ke liye) , i.e logic likhne ke liye hum src ke ander ek folder named ("controllers") ke ander ek file named ("auth.controller.js") create karenge aur usme logic likhenge , aur fir usse router me use karenge , auth.contoller se logic import karne ke baad auth.routes me require karke bhi nahi chalne wale kyu ki ye jo post api apne create kiye ho auth.routes me hai par apka server create hota hai app.js me , to iske liye hume app.js me auth.routes ke location ko require karna hai aur use bhi karna hai(code se) 
+
+ab user ko database me save karne ke baad ab token create karna pade ga , uske liye ("npm i jsonwebtoken") install karne ke baad isse auth.controller me require karange , uske baad "jwt.sign{}" hame token create karke dedegi par uske liye hame 2 chij cahiyea hoti hai{ 1. Jiske liye token create kar rahe hai us user ka data , aur data denge object format me phir object ke ander jo data denge uske 2 hi condition honge (1. unique data, sath hi sath jis user ka ke liye token create kar rahe hoo us user ka ka data hona cahiyea ), 2.JWT_SECRET ,iskiye liye browser pe jaa ke search karna pade ga "jwtsecrets.com" thoad scroll down karne ke baad generate pe click karna, iske baad JWT_SECRET naam ka variable create karna hai .env file me aur usme copy kiya hua key paste karna hai pjir isi ka use karange token create karte time, }
+
+//iske baad postman pe jaa ke "localhost:3000/api/auth/register" Body ke raw me (" { "username":"test_username","email":"test@test.com","password":"test"} ") ye 3 likhne ke baad send pe click karke user ke data ke saath ek token bhi mile ga , ab kya hoga hi user jo bhi request karne walah hai usme ye particular token share karange par hum response me token wapas nahi bhejte usme hum "cookies ka use karte hai"
+    
+
+-----------------------------------------------------------------------------------
+
+npm init -y , npm i express mongoose , npm i dotenv
+create src folder in root and app.js file in src then server.js file in root , new folder in src named db and new file db.js(Contains all the database logic) and it contains database connection string(database password) followed with ".env" which hides the private key or password , created in root, then model phir routes aur phir baad ka auth.route me hi
+
+
+             
+
+                  

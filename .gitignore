@@ -1,3 +1,14 @@
+# Ignore node_modules inside P1, P2, P3, P4, P5 (and any nested folder)
+**/node_modules/
+
+# Ignore .env files inside P1, P2, P3, P4, P5
+**/.env
+**/.env.*
+!.env.example
+
+
+
+
 # Logs
 logs
 *.log
