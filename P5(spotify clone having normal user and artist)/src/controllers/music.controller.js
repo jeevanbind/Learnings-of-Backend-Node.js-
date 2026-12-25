@@ -61,7 +61,7 @@ async function createMusic(req, res){
     }
 
 }
-
+// Album creation
 async function createAlbum(req, res){
      const token = req.cookies.token;
 

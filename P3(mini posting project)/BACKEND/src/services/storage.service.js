@@ -4,7 +4,8 @@ const ImageKit = require('@imagekit/nodejs')
 
 
 const imagekit = new ImageKit({
-    privateKey: process.env.IMAGEKIT_PRIVATE_KEY,  // "private_D/ZgbT2UW2Orshq85bBz8Ahvsqg=", PEHLE YE THA(starting me yahi likhna hai)
+    privateKey: process.env.IMAGEKIT_PRIVATE_KEY,  // "private_D/ZgkgvjW2Orshq85bBz...=",
+    //  PEHLE YE THA(starting me yahi likhna hai)
 })
 
 async function uploadFile(buffer){
